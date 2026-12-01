@@ -10,6 +10,7 @@ interface Project {
   image?: string
   name: string
   description: string
+  details?: string
   links: {
     type: string
     href: string
@@ -76,9 +77,17 @@ const projectIconSet: Record<string, iconsType> = {
               >
                 {project.name}
               </a>
-              <div class='line-clamp-2 leading-snug text-muted-foreground sm:h-12'>
+              <div
+                class={cn(
+                  'leading-snug text-muted-foreground',
+                  !project.details && 'line-clamp-2 sm:h-12'
+                )}
+              >
                 {project.description}
               </div>
+              {project.details && (
+                <p class='my-1 text-sm leading-relaxed text-muted-foreground'>{project.details}</p>
+              )}
               <div class='flex flex-row items-center gap-x-2 sm:gap-x-3'>
                 {project.links.map((link) => {
                   const icon = projectIconSet[link.type]
